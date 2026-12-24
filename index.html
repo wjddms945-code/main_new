@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키드키즈 메인 리뉴얼 | 시안 검토</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+      color: #1b2c2b;
+      background: #f4f7f5;
+      --green: #145a49;
+      --line: #dbe6e0;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a:focus-visible { outline: 3px solid #277e68; outline-offset: 4px; }
+
+    .overview { max-width: 1040px; margin: auto; padding: 72px 28px 64px; }
+    .brand { margin: 0 0 18px; font-size: 15px; font-weight: 800; color: var(--green); }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.065em; line-height: 1.22; }
+    .intro { margin: 18px 0 38px; color: #53655e; font-size: 16px; line-height: 1.75; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 206px;
+      padding: 25px;
+      color: inherit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      text-decoration: none;
+      transition: border-color .16s, box-shadow .16s;
+    }
+
+    .option:hover, .option:focus-visible { border-color: #7fae9e; box-shadow: 0 6px 20px #17382e0d; }
+    .option-label {
+      color: var(--green);
+      background: #e9f4ee;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .option h2 { margin: 14px 0 5px; font-size: 23px; letter-spacing: -.045em; }
+    .option p { margin: 0 0 16px; color: #53655e; font-size: 14px; line-height: 1.6; }
+    .option-action { margin-top: auto; color: var(--green); font-size: 14px; font-weight: 700; }
+    .option:hover .option-action { text-decoration: underline; text-underline-offset: 3px; }
+
+    .viewer { display: flex; flex-direction: column; height: 100dvh; min-height: 230px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .toolbar a { color: var(--green); font-size: 14px; font-weight: 700; text-decoration: none; }
+    .toolbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .toolbar nav { display: flex; align-items: center; gap: 4px; }
+    .toolbar nav a { padding: 7px 10px; border-radius: 7px; }
+    .toolbar nav [aria-current="page"] { color: #fff; background: var(--green); }
+    .toolbar .original { margin-left: auto; }
+    .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; }
+    .stage iframe { position: absolute; inset: 0 auto auto 0; display: block; border: 0; transform-origin: top left; }
+
+    @media (max-width: 620px) {
+      .overview { padding: 44px 18px; }
+      .options { grid-template-columns: 1fr; }
+      .option { min-height: 0; padding: 20px; }
+      .toolbar { padding: 9px 12px; column-gap: 8px; }
+      .toolbar nav a { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="overview" id="overview">
+    <p class="brand">키드키즈 메인 리뉴얼</p>
+    <h1>메인 화면 시안 검토</h1>
+    <p class="intro">시안을 선택한 뒤 아래로 스크롤해 쇼핑몰 영역까지 확인해 주세요. PC 화면 기준입니다.</p>
+
+    <div class="options">
+      <a class="option" href="./?option=a" data-source="./options/a/A-full-shop6.dc.html">
+        <span class="option-label">A안</span>
+        <h2>쇼핑몰 펼침 패널형</h2>
+        <p>상단 A안 · 쇼핑몰 콘텐츠를 펼침 패널로 구성</p>
+        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="option" href="./?option=b" data-source="./options/b/A-full-shop7.dc.html">
+        <span class="option-label">B안</span>
+        <h2>쇼핑몰 팝업북형</h2>
+        <p>상단 A안 · 쇼핑몰 콘텐츠를 팝업북 형태로 구성</p>
+        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="option" href="./?option=c" data-source="./options/c/A-full-shop3.dc.html">
+        <span class="option-label">C안</span>
+        <h2>쇼핑몰 3안 기본형</h2>
+        <p>상단 A안 · 쇼핑몰 3안의 기본 구성</p>
+        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="option" href="./?option=d" data-source="./options/d/F-full-2.dc.html">
+        <span class="option-label">D안</span>
+        <h2>간격 확대형</h2>
+        <p>상단 F안 · 제안 2의 간격 확대 구성</p>
+        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </main>
+
+  <main class="viewer" id="viewer" hidden>
+    <header class="toolbar">
+      <a href="./">← 시안 목록</a>
+      <nav aria-label="다른 시안 보기">
+        <a href="./?option=a">A안</a>
+        <a href="./?option=b">B안</a>
+        <a href="./?option=c">C안</a>
+        <a href="./?option=d">D안</a>
+      </nav>
+      <a class="original" id="original" target="_blank" rel="noopener">원본 화면 ↗</a>
+    </header>
+    <div class="stage" id="stage"></div>
+  </main>
+
+  <script>
+    const optionLinks = document.querySelectorAll(".option");
+    for (const link of optionLinks) {
+      link.setAttribute("aria-label", link.querySelector(".option-label").textContent + " " +
+        link.querySelector("h2").textContent + " 보기");
+    }
+
+    const selected = Array.from(optionLinks).find(link => new URL(link.href).search === location.search);
+    if (selected) {
+      const label = selected.querySelector(".option-label").textContent;
+      const name = selected.querySelector("h2").textContent;
+      document.title = label + " · " + name + " | 키드키즈 메인 리뉴얼";
+      document.getElementById("overview").hidden = true;
+      document.getElementById("viewer").hidden = false;
+
+      for (const link of document.querySelectorAll(".toolbar nav a")) {
+        if (link.href === selected.href) link.setAttribute("aria-current", "page");
+      }
+
+      const source = selected.dataset.source;
+      document.getElementById("original").href = source;
+      const frame = document.createElement("iframe");
+      frame.title = label + " " + name + " 프로토타입";
+      frame.src = source;
+
+      const stage = document.getElementById("stage");
+      const designWidth = 1905;
+      const frameWidth = designWidth + 24;
+      frame.style.width = frameWidth + "px";
+      stage.append(frame);
+
+      new ResizeObserver(([{ contentRect }]) => {
+        const scale = Math.min(contentRect.width / frameWidth, 1);
+        frame.style.left = Math.max((contentRect.width - frameWidth) / 2, 0) + "px";
+        frame.style.height = Math.ceil(contentRect.height / scale) + "px";
+        frame.style.transform = "scale(" + scale + ")";
+      }).observe(stage);
+    }
+  </script>
+</body>
+</html>
