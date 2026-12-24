@@ -44,6 +44,7 @@
     }
 
     .option:hover, .option:focus-visible { border-color: #7fae9e; box-shadow: 0 6px 20px #17382e0d; }
+    .option-featured { grid-column: 1 / -1; min-height: 0; background: #edf6f0; border-color: #cbded3; }
     .option-label {
       color: var(--green);
       background: #e9f4ee;
@@ -76,7 +77,7 @@
     .toolbar nav [aria-current="page"] { color: #fff; background: var(--green); }
     .toolbar .original { margin-left: auto; }
     .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; }
-    .stage iframe { position: absolute; inset: 0 auto auto 0; display: block; border: 0; transform-origin: top left; }
+    .stage iframe { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; display: block; border: 0; transform-origin: top left; }
 
     @media (max-width: 620px) {
       .overview { padding: 44px 18px; }
@@ -91,9 +92,15 @@
   <main class="overview" id="overview">
     <p class="brand">키드키즈 메인 리뉴얼</p>
     <h1>메인 화면 시안 검토</h1>
-    <p class="intro">시안을 선택한 뒤 아래로 스크롤해 쇼핑몰 영역까지 확인해 주세요. PC 화면 기준입니다.</p>
+    <p class="intro">상단시안에서 메인 상단을 비교하고, A~D안에서 쇼핑몰을 포함한 전체 화면을 확인해 주세요.</p>
 
     <div class="options">
+      <a class="option option-featured" href="./?option=top" data-source="./options/top/index.html" data-responsive>
+        <span class="option-label">상단시안</span>
+        <h2>메인 상단 A~F안</h2>
+        <p>메인 상단 디자인 6가지를 한 화면에서 비교</p>
+        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+      </a>
       <a class="option" href="./?option=a" data-source="./options/a/A-full-shop6.dc.html">
         <span class="option-label">A안</span>
         <h2>쇼핑몰 펼침 패널형</h2>
@@ -125,6 +132,7 @@
     <header class="toolbar">
       <a href="./">← 시안 목록</a>
       <nav aria-label="다른 시안 보기">
+        <a href="./?option=top">상단시안</a>
         <a href="./?option=a">A안</a>
         <a href="./?option=b">B안</a>
         <a href="./?option=c">C안</a>
@@ -161,17 +169,20 @@
       frame.src = source;
 
       const stage = document.getElementById("stage");
-      const designWidth = 1905;
-      const frameWidth = designWidth + 24;
-      frame.style.width = frameWidth + "px";
       stage.append(frame);
 
-      new ResizeObserver(([{ contentRect }]) => {
-        const scale = Math.min(contentRect.width / frameWidth, 1);
-        frame.style.left = Math.max((contentRect.width - frameWidth) / 2, 0) + "px";
-        frame.style.height = Math.ceil(contentRect.height / scale) + "px";
-        frame.style.transform = "scale(" + scale + ")";
-      }).observe(stage);
+      if (!selected.hasAttribute("data-responsive")) {
+        const designWidth = 1905;
+        const frameWidth = designWidth + 24;
+        frame.style.width = frameWidth + "px";
+
+        new ResizeObserver(([{ contentRect }]) => {
+          const scale = Math.min(contentRect.width / frameWidth, 1);
+          frame.style.left = Math.max((contentRect.width - frameWidth) / 2, 0) + "px";
+          frame.style.height = Math.ceil(contentRect.height / scale) + "px";
+          frame.style.transform = "scale(" + scale + ")";
+        }).observe(stage);
+      }
     }
   </script>
 </body>
