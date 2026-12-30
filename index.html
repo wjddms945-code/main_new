@@ -27,6 +27,7 @@
     h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.065em; line-height: 1.22; }
     .intro { margin: 18px 0 38px; color: #53655e; font-size: 16px; line-height: 1.75; }
     .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .version-back { display: inline-block; margin: 0 0 16px; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
 
     .option {
       display: flex;
@@ -91,66 +92,91 @@
 <body>
   <main class="overview" id="overview">
     <p class="brand">키드키즈 메인 리뉴얼</p>
-    <h1>메인 화면 시안 검토</h1>
-    <p class="intro">상단시안에서 메인 상단을 비교하고, A~D안에서 쇼핑몰을 포함한 전체 화면을 확인해 주세요.</p>
+    <section id="versions">
+      <h1>메인 화면 시안 검토</h1>
+      <p class="intro">검토할 버전을 선택해 주세요.</p>
+      <div class="options">
+        <a class="option" href="./?version=1">
+          <span class="option-label">ver1</span>
+          <h2>1차 시안 모음</h2>
+          <p>상단과 전체 화면 시안</p>
+          <span class="option-action">ver1 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" id="ver2-option" href="./?version=2" data-source="./options/ver2-a/F-full-calm.dc.html">
+          <span class="option-label">ver2</span>
+          <h2>A안 · 차분한 정리형</h2>
+          <p>크래프트·동요 한 줄 구성</p>
+          <span class="option-action">ver2 보기 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
 
-    <div class="options">
-      <a class="option option-featured" href="./?option=top" data-source="./options/top/index.html" data-responsive>
-        <span class="option-label">상단시안</span>
-        <h2>메인 상단 A~F안</h2>
-        <p>메인 상단 디자인 6가지를 한 화면에서 비교</p>
-        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="option" href="./?option=a" data-source="./options/a/A-full-shop6.dc.html">
-        <span class="option-label">A안</span>
-        <h2>쇼핑몰 펼침 패널형</h2>
-        <p>상단 A안 · 쇼핑몰 콘텐츠를 펼침 패널로 구성</p>
-        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="option" href="./?option=b" data-source="./options/b/A-full-shop7.dc.html">
-        <span class="option-label">B안</span>
-        <h2>쇼핑몰 팝업북형</h2>
-        <p>상단 A안 · 쇼핑몰 콘텐츠를 팝업북 형태로 구성</p>
-        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="option" href="./?option=c" data-source="./options/c/Full-1.dc.html">
-        <span class="option-label">C안</span>
-        <h2>오른쪽 사이드형</h2>
-        <p>하단 1안 · 쇼핑몰 오른쪽 사이드 구성</p>
-        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="option" href="./?option=d" data-source="./options/d/Full-3.dc.html">
-        <span class="option-label">D안</span>
-        <h2>테마 사이드 + 서비스 바</h2>
-        <p>하단 3안 · 테마 사이드와 서비스 바로가기 구성</p>
-        <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
+    <section id="ver1" hidden>
+      <a class="version-back" href="./">← 버전 선택</a>
+      <h1>ver1 시안 모음</h1>
+      <p class="intro">상단시안에서 메인 상단을 비교하고, A~D안에서 쇼핑몰을 포함한 전체 화면을 확인해 주세요.</p>
+      <div class="options">
+        <a class="option option-featured" href="./?option=top" data-source="./options/top/index.html" data-responsive>
+          <span class="option-label">상단시안</span>
+          <h2>메인 상단 A~F안</h2>
+          <p>메인 상단 디자인 6가지를 한 화면에서 비교</p>
+          <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="./?option=a" data-source="./options/a/A-full-shop6.dc.html">
+          <span class="option-label">A안</span>
+          <h2>쇼핑몰 펼침 패널형</h2>
+          <p>상단 A안 · 쇼핑몰 콘텐츠를 펼침 패널로 구성</p>
+          <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="./?option=b" data-source="./options/b/A-full-shop7.dc.html">
+          <span class="option-label">B안</span>
+          <h2>쇼핑몰 팝업북형</h2>
+          <p>상단 A안 · 쇼핑몰 콘텐츠를 팝업북 형태로 구성</p>
+          <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="./?option=c" data-source="./options/c/Full-1.dc.html">
+          <span class="option-label">C안</span>
+          <h2>오른쪽 사이드형</h2>
+          <p>하단 1안 · 쇼핑몰 오른쪽 사이드 구성</p>
+          <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="./?option=d" data-source="./options/d/Full-3.dc.html">
+          <span class="option-label">D안</span>
+          <h2>테마 사이드 + 서비스 바</h2>
+          <p>하단 3안 · 테마 사이드와 서비스 바로가기 구성</p>
+          <span class="option-action">시안 보기 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <main class="viewer" id="viewer" hidden>
     <header class="toolbar">
-      <a href="./">← 시안 목록</a>
-      <nav aria-label="다른 시안 보기">
+      <a id="viewer-back" href="./?version=1">← ver1 시안 목록</a>
+      <nav id="ver1-nav" aria-label="다른 ver1 시안 보기">
         <a href="./?option=top">상단시안</a>
         <a href="./?option=a">A안</a>
         <a href="./?option=b">B안</a>
         <a href="./?option=c">C안</a>
         <a href="./?option=d">D안</a>
       </nav>
+      <span class="option-label" id="ver2-current" hidden>ver2 · A안</span>
       <a class="original" id="original" target="_blank" rel="noopener">원본 화면 ↗</a>
     </header>
     <div class="stage" id="stage"></div>
   </main>
 
   <script>
-    const optionLinks = document.querySelectorAll(".option");
-    for (const link of optionLinks) {
-      link.setAttribute("aria-label", link.querySelector(".option-label").textContent + " " +
-        link.querySelector("h2").textContent + " 보기");
-    }
+    const params = new URLSearchParams(location.search);
+    const version = params.get("version");
+    const option = params.get("option");
+    const isVer2 = version === "2";
+    const selected = isVer2
+      ? document.getElementById("ver2-option")
+      : Array.from(document.querySelectorAll("#ver1 [data-source]")).find(link =>
+          new URL(link.href).searchParams.get("option") === option
+        );
 
-    const selected = Array.from(optionLinks).find(link => new URL(link.href).search === location.search);
     if (selected) {
       const label = selected.querySelector(".option-label").textContent;
       const name = selected.querySelector("h2").textContent;
@@ -158,8 +184,17 @@
       document.getElementById("overview").hidden = true;
       document.getElementById("viewer").hidden = false;
 
-      for (const link of document.querySelectorAll(".toolbar nav a")) {
-        if (link.href === selected.href) link.setAttribute("aria-current", "page");
+      if (isVer2) {
+        const back = document.getElementById("viewer-back");
+        back.href = "./";
+        back.textContent = "← 버전 선택";
+        document.getElementById("ver1-nav").hidden = true;
+        document.getElementById("ver2-current").hidden = false;
+      } else {
+        const current = Array.from(document.querySelectorAll("#ver1-nav a")).find(link =>
+          link.href === selected.href
+        );
+        current.setAttribute("aria-current", "page");
       }
 
       const source = selected.dataset.source;
@@ -183,6 +218,10 @@
           frame.style.transform = "scale(" + scale + ")";
         }).observe(stage);
       }
+    } else if (version === "1") {
+      document.title = "ver1 시안 모음 | 키드키즈 메인 리뉴얼";
+      document.getElementById("versions").hidden = true;
+      document.getElementById("ver1").hidden = false;
     }
   </script>
 </body>
